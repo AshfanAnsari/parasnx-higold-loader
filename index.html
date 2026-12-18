@@ -372,18 +372,25 @@ const cover=`<div class="ri-cover"></div><div class="ri-veil"></div>`;
 if(reduced||!window.gsap){root.innerHTML=cover+brand;setTimeout(()=>{root.style.transition='opacity .45s';root.style.opacity=0;setTimeout(cleanup,480)},650);return}
 if(hero.length)gsap.set(hero,{opacity:0,y:20});
 const tl=gsap.timeline({onComplete:cleanup});window.__refreshIntroTl=tl;
+const land=(t)=>{tl.to('.ri-name,.ri-sub',{opacity:0,y:-14,duration:.35,ease:'power2.out'},t);
+ tl.add(()=>{const L=root.querySelector('.ri-logo'),T=document.getElementById('navRxMark');if(!L||!T){if(nav)nav.style.visibility='visible';return}
+  const a=L.getBoundingClientRect(),b=T.getBoundingClientRect();
+  const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),sc=b.width/a.width;
+  window.__riLandTarget={x:b.left+b.width/2,y:b.top+b.height/2,w:b.width};
+  gsap.to(L,{x:'+='+dx,y:'+='+dy,scale:sc,duration:.65,ease:'power3.inOut',onComplete:()=>{const r=L.getBoundingClientRect();window.__riLanded={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};if(nav)nav.style.visibility='visible';gsap.to(L,{opacity:0,duration:.18})}})},t+.1);
+ tl.to({},{duration:1.0},t)};
 const reveal=(t=.55)=>{tl.to(hero,{opacity:1,y:0,duration:.5,stagger:.06,ease:'power3.out'},t)};
 if(variant==='halftone'){
  root.innerHTML=cover+`<div class="ri-plate" style="color:#8E1E4F">PARAS NX</div><div class="ri-plate" style="color:#B08D4C">PARAS NX</div>`+brand+`<div class="ri-dots"></div>`;
  const dots=root.querySelector('.ri-dots');dots.style.gridTemplateColumns='repeat(18,1fr)';
  for(let i=0;i<18*30;i++)dots.appendChild(document.createElement('i'));
- gsap.set('.ri-brand',{opacity:0});
+ gsap.set('.ri-brand',{opacity:0});root.querySelector('.ri-name').style.color='#F4F1EA';root.querySelector('.ri-sub').style.color='#F4F1EA';
  tl.fromTo('.ri-plate:first-of-type',{x:-70,y:-14},{x:0,y:0,duration:.7,ease:'power3.out'},.15)
    .fromTo('.ri-plate:last-of-type',{x:70,y:14},{x:0,y:0,duration:.7,ease:'power3.out'},.15)
    .to('.ri-plate',{scale:1.04,duration:.12,yoyo:true,repeat:1},.9)
    .to('.ri-plate',{opacity:0,duration:.25},1.25).to('.ri-brand',{opacity:1,duration:.4},1.3)
    .to('.ri-dots i',{scale:0,duration:.7,stagger:{amount:.7,grid:[30,18],from:'center'},ease:'power2.in'},2.0)
-   .to([ '.ri-cover','.ri-veil'],{opacity:0,duration:.6},2.1);reveal(2.35);tl.to('.ri-brand',{opacity:0,y:-24,duration:.45},2.55);
+   .to([ '.ri-cover','.ri-veil'],{opacity:0,duration:.6},2.1);reveal(2.35);land(2.45);
 }else if(variant==='ink'){
  root.innerHTML=`<div class="ri-cover" id="ri-ink-cover"></div><div class="ri-veil"></div>`+brand+`<div class="ri-counter">0</div><div class="ri-bar"><i></i></div>`;
  const c=root.querySelector('.ri-counter'),o={n:0};
@@ -391,7 +398,7 @@ if(variant==='halftone'){
    .to('.ri-bar i',{width:'100%',duration:1.7,ease:'power2.inOut'},.2)
    .to(['.ri-counter','.ri-bar'],{opacity:0,duration:.3},2.0)
    .fromTo('#ri-ink-cover',{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'},{clipPath:'polygon(0 0,100% 0,100% 0,72% 6%,48% 0,24% 7%,0 0)',duration:.85,ease:'power3.inOut'},2.05)
-   .to('.ri-veil',{opacity:0,duration:.6},2.15);reveal(2.45);tl.to('.ri-brand',{opacity:0,y:-24,duration:.45},2.6);
+   .to('.ri-veil',{opacity:0,duration:.6},2.15);reveal(2.45);land(2.5);
 }else if(variant==='shutters'){
  const cols=['#3D1319','#8E1E4F','#B08D4C','#D4FF33','#8E1E4F','#3D1319','#B08D4C'];
  root.innerHTML=`<div class="ri-shutters">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`+brand;
@@ -402,7 +409,7 @@ if(variant==='halftone'){
    .from('.ri-logo',{scale:.7,opacity:0,duration:.6,ease:'back.out(1.6)'},.3)
    .to('.ri-shutters i',{scaleY:0,duration:.75,stagger:{each:.07,from:'center'},ease:'power3.inOut'},1.9)
    .to('.ri-name,.ri-sub',{color:'#3D1319',duration:.4},2.0);reveal(2.35);
- tl.to('.ri-brand',{opacity:0,y:-24,duration:.45},2.65);
+ land(2.55);
 }else if(variant==='pixels'){
  root.innerHTML=cover+brand+`<div class="ri-bar"><i></i></div><div class="ri-pixels"></div>`;
  const name=root.querySelector('.ri-name'),final='PARAS NX × HI GOLD',glyphs='RX#%&@01✦';
@@ -413,7 +420,7 @@ if(variant==='halftone'){
   .to('.ri-pixels i',{opacity:1,duration:.08,stagger:{amount:.45,from:'random'}},2.0)
   .to(['.ri-cover','.ri-veil'],{opacity:0,duration:.35},2.35)
   .to('.ri-pixels i',{opacity:0,duration:.35,stagger:{amount:.5,from:'random'}},2.45);reveal(2.5);
- tl.to('.ri-brand',{opacity:0,y:-24,duration:.45},2.8);
+ land(2.7);
 }else if(variant==='slot'){
  root.innerHTML=`<div class="ri-split top"></div><div class="ri-split bot"></div>`+brand;
  const name=root.querySelector('.ri-name');name.classList.add('ri-slot');
@@ -422,7 +429,7 @@ if(variant==='halftone'){
  tl.from('.ri-logo',{scale:.7,opacity:0,duration:.6,ease:'back.out(1.6)'},.3)
    .to('.ri-split.top',{yPercent:-100,duration:.8,ease:'power3.inOut'},2.15)
    .to('.ri-split.bot',{yPercent:100,duration:.8,ease:'power3.inOut'},2.15);reveal(2.45);
- tl.to('.ri-brand',{opacity:0,y:-24,duration:.45},2.75);
+ land(2.65);
 }else{ /* ripple */
  root.innerHTML=cover+`<svg class="ri-ring" viewBox="0 0 200 200"><circle id="ri-ring-c" cx="100" cy="100" r="88" fill="none" stroke="#B08D4C" stroke-width="3"/><circle id="ri-ripple-c" cx="100" cy="100" r="88" fill="none" stroke="#D4FF33" stroke-width="2" opacity="0"/></svg>`+brand;
  const ring=root.querySelector('#ri-ring-c'),L=2*Math.PI*88;
@@ -431,7 +438,7 @@ if(variant==='halftone'){
    .from('.ri-logo,.ri-name,.ri-sub',{opacity:0,y:18,duration:.6,stagger:.12,ease:'power3.out'},.55)
    .to('#ri-ripple-c',{opacity:.9,scale:2.6,transformOrigin:'50% 50%',duration:.9,ease:'power2.out'},1.75)
    .to(['.ri-cover','.ri-veil'],{opacity:0,duration:.75},1.85);reveal(2.05);
- tl.to('.ri-brand,.ri-ring',{opacity:0,y:-24,duration:.45},2.35);
+ tl.to('.ri-ring',{opacity:0,duration:.4},2.3);land(2.3);
 }
 tl.to({},{duration:.05});
 })();
@@ -445,7 +452,7 @@ tl.to({},{duration:.05});
 
       
       <nav class="flex items-center justify-between pb-3 shrink-0 z-20">
-        <button id="btnLogoHome" class="bg-white text-black px-5 py-1.5 rounded-full flex items-center justify-center shadow-sm hover:scale-[1.02] transition"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#8E1E4F;color:#FFF7F8;border:1.5px solid #B08D4C;font-family:Georgia,serif;font-size:11px;font-weight:700;flex-shrink:0">RX</span><span class="font-brand text-lg sm:text-xl tracking-widest font-normal brand-name-target">PARAS NX × HI GOLD</span>
+        <button id="btnLogoHome" class="bg-white text-black px-5 py-1.5 rounded-full flex items-center justify-center shadow-sm hover:scale-[1.02] transition"><span id="navRxMark" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#8E1E4F;color:#FFF7F8;border:1.5px solid #B08D4C;font-family:Georgia,serif;font-size:11px;font-weight:700;flex-shrink:0">RX</span><span class="font-brand text-lg sm:text-xl tracking-widest font-normal brand-name-target">PARAS NX × HI GOLD</span>
         </button>
 
         <div class="flex items-center gap-2">
