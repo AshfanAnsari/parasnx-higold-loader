@@ -333,40 +333,48 @@ html.pp-js #paras-preloader { display: block; position: fixed; inset: 0; z-index
   pointer-events: all; overflow: hidden; -webkit-font-smoothing: antialiased; }
 html.pp-lock, html.pp-lock body { overflow: hidden !important; touch-action: none; }
 .pp-aperture-backdrop { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+/* Gemini image plate slot: loader-bg.jpg beside index.html; alabaster fallback if absent */
+.pp-bg-image { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: #F4F1EA url("loader-bg.jpg") center / cover no-repeat; }
+.pp-bg-vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 44%, rgba(244,241,234,0) 42%, rgba(61,19,25,.16) 100%); }
 .pp-aperture-svg { width: 100%; height: 100%; display: block; }
-.pp-bloom { position: fixed; z-index: 2; width: 140px; height: 140px; border-radius: 50%;
-  background: radial-gradient(circle, #E03E7D 0%, #8E1E4F 55%, #B08D4C 100%);
-  transform: translate(-50%,-50%) scale(0); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.pp-bloom { position: fixed; z-index: 2; width: 150px; height: 150px;
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  background: radial-gradient(circle at 42% 40%, #3D1319 0%, #8E1E4F 58%, rgba(212,255,51,.0) 78%);
+  box-shadow: 0 0 0 3px rgba(212,255,51,.85), 0 0 42px 6px rgba(212,255,51,.35);
+  transform: translate(-50%,-50%) scale(0) rotate(-8deg); opacity: 0; pointer-events: none; will-change: transform, opacity; }
 .pp-lockup-mover { position: fixed; top: 50%; left: 50%; z-index: 3; opacity: 1;
   transform: translate(-50%, -50%); transform-origin: center center;
   will-change: transform; pointer-events: none; }
 .pp-lockup-pill-bg { position: absolute; left: -18px; right: -18px; bottom: -10px; height: 66px; border-radius: 999px;
-  background: rgba(255,247,248,.94); border: 1.5px solid rgba(176,141,76,.45);
-  box-shadow: 0 8px 24px rgba(142,30,79,.14); opacity: 0; z-index: -1; pointer-events: none; }
+  background: rgba(244,241,234,.96); border: 1.5px solid rgba(176,141,76,.55);
+  box-shadow: 0 8px 24px rgba(61,19,25,.16), 0 0 0 2px rgba(212,255,51,.35); opacity: 0; z-index: -1; pointer-events: none; }
 .pp-stage-inner { display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 16px; text-align: center; }
-.pp-logo-svg { width: 168px; height: 168px; display: block; overflow: visible;
-  filter: drop-shadow(0 6px 18px rgba(142,30,79,.12)); }
+.pp-logo-svg { width: 176px; height: 176px; display: block; overflow: visible;
+  filter: drop-shadow(0 4px 14px rgba(61,19,25,.18)) drop-shadow(0 0 10px rgba(212,255,51,.28)); }
 .pp-stroke { will-change: stroke-dashoffset; }
 .pp-wordmark { display: flex; flex-direction: column; align-items: center; gap: 4px;
   opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
 .pp-wordmark-main { font-family: "Cormorant Garamond", Georgia, serif; font-size: 18px;
-  font-weight: 700; letter-spacing: .16em; color: #FFF7F8; line-height: 1.2; white-space: nowrap;
+  font-weight: 700; letter-spacing: .16em; color: #3D1319; line-height: 1.2; white-space: nowrap;
   transition: color .35s ease; }
-.pp-wordmark-main.is-docked { color: #8E1E4F; }
+.pp-wordmark-main.is-docked { color: #3D1319; }
 .pp-times { color: #B08D4C; font-weight: 500; }
 .pp-wordmark-sub { font-family: system-ui, sans-serif; font-size: 9.5px; font-weight: 600;
-  letter-spacing: .24em; color: #E9C9A8; opacity: .9; }
+  letter-spacing: .24em; color: #3D1319; opacity: .72;
+  border-bottom: 3px solid #D4FF33; padding-bottom: 3px; }
 .pp-pill { position: fixed; top: 14px; left: 14px; z-index: 900; display: inline-flex;
   align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
-  background: rgba(255,247,248,.94); backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); border: 1.5px solid rgba(176,141,76,.45);
-  text-decoration: none; box-shadow: 0 4px 18px rgba(142,30,79,.12);
+  background: rgba(244,241,234,.96); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); border: 1.5px solid rgba(176,141,76,.55);
+  text-decoration: none; box-shadow: 0 4px 18px rgba(61,19,25,.14);
   opacity: 0; pointer-events: none; }
 .pp-pill.is-visible { opacity: 1; pointer-events: auto; }
 .pp-pill-icon { display: inline-flex; flex-shrink: 0; }
 .pp-pill-text { font-family: "Cormorant Garamond", Georgia, serif; font-size: 12px;
-  font-weight: 700; letter-spacing: .12em; color: #8E1E4F; white-space: nowrap; }
+  font-weight: 700; letter-spacing: .12em; color: #3D1319; white-space: nowrap; }
 [data-hero-reveal] { will-change: transform, opacity; }
 /* existing nav pill gets RX mark so settled pill is logo + name only */
 #btnLogoHome { gap: 8px; }
@@ -383,8 +391,6 @@ html.pp-lock, html.pp-lock body { overflow: hidden !important; touch-action: non
 }
 @media (prefers-reduced-motion: reduce) {
   .pp-stroke { stroke-dasharray: none !important; }
-  #pp-filled-rx { opacity: 1 !important; }
-  #pp-ink-flood { r: 120px; }
 }
 </style>
 <script>document.documentElement.classList.add('pp-js','pp-lock');</script>
@@ -392,12 +398,15 @@ html.pp-lock, html.pp-lock body { overflow: hidden !important; touch-action: non
 <body class="min-h-screen flex flex-col justify-between studio-backdrop">
 <!-- Paras NX × Hi Gold — Gemini logo-draw preloader (once-per-session OFF for testing) -->
 <div id="paras-preloader" data-once-per-session="false" data-max-duration="4800" aria-hidden="true">
+  <div class="pp-bg-image" id="pp-bg-image"></div>
+  <div class="pp-bg-vignette" id="pp-bg-vignette"></div>
   <div class="pp-aperture-backdrop">
     <svg class="pp-aperture-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <radialGradient id="pp-bg-grad" cx="50%" cy="46%" r="75%">
-          <stop offset="0%" stop-color="#22141C" />
-          <stop offset="100%" stop-color="#110B0E" />
+        <radialGradient id="pp-bg-grad" cx="50%" cy="44%" r="78%">
+          <stop offset="0%" stop-color="#F4F1EA" stop-opacity=".62" />
+          <stop offset="70%" stop-color="#F4F1EA" stop-opacity=".78" />
+          <stop offset="100%" stop-color="#E7DCC8" stop-opacity=".92" />
         </radialGradient>
         <mask id="pp-window-mask">
           <rect id="pp-mask-rect" width="1000" height="1000" fill="white" />
@@ -412,21 +421,22 @@ html.pp-lock, html.pp-lock body { overflow: hidden !important; touch-action: non
     <div class="pp-lockup-pill-bg" id="pp-lockup-pill-bg"></div>
     <div class="pp-stage-inner">
       <svg class="pp-logo-svg" id="pp-logo-svg" viewBox="0 0 240 240" width="240" height="240" aria-hidden="true">
-        <defs><clipPath id="pp-ring-clip"><circle cx="120" cy="120" r="90" /></clipPath></defs>
-        <g clip-path="url(#pp-ring-clip)">
-          <circle id="pp-ink-flood" cx="138" cy="162" r="0" fill="#8E1E4F" />
+        <!-- EXACT logo structure: RX monogram in ring, lines thicker, no solid disc -->
+        <circle id="pp-volt-rim" cx="120" cy="120" r="99" fill="none" stroke="#D4FF33" stroke-width="3" opacity="0" />
+        <g id="pp-rx-lines" fill="none" stroke="#8E1E4F" stroke-width="14"
+           stroke-linecap="round" stroke-linejoin="round">
+          <path class="pp-stroke pp-stroke-r" d="M74 164V76h28a22 22 0 0 1 0 44H74" />
+          <path class="pp-stroke pp-stroke-rleg" d="M98 120l28 44" />
+          <path class="pp-stroke pp-stroke-x1" d="M136 76l44 88" />
+          <path class="pp-stroke pp-stroke-x2" d="M180 76l-44 88" />
         </g>
-        <g id="pp-filled-rx" fill="#FFF7F8" opacity="0">
-          <path d="M62 162V78h34c18 0 29 9.5 29 25 0 11.5-6.2 20-16.8 23.2L127 162h-15.5l-17-33.5H76V162H62zm14-45.5h19c10 0 15.8-4.8 15.8-13.2 0-8.4-5.8-13.3-15.8-13.3H76v26.5z" />
-          <path d="M132 78h16l15.5 28L179 78h15.5l-23 39.5L196 162h-16.2l-16.8-31-16.8 31H130l24.5-44.5L132 78z" />
-        </g>
-        <circle class="pp-stroke pp-stroke-ring" cx="120" cy="120" r="90" fill="none" stroke="#B08D4C" stroke-width="10" stroke-linecap="round" transform="rotate(-90 120 120)" />
-        <g id="pp-dots" fill="#B08D4C">
-          <circle class="pp-dot pp-dot-1" cx="120" cy="30" r="4.5" opacity="0" />
-          <circle class="pp-dot pp-dot-2" cx="69" cy="162" r="4" opacity="0" />
-          <circle class="pp-dot pp-dot-3" cx="119" cy="162" r="4" opacity="0" />
-          <circle class="pp-dot pp-dot-4" cx="138" cy="84" r="4" opacity="0" />
-          <circle class="pp-dot pp-dot-5" cx="138" cy="162" r="4.5" opacity="0" />
+        <circle class="pp-stroke pp-stroke-ring" cx="120" cy="120" r="90" fill="none" stroke="#B08D4C" stroke-width="11" stroke-linecap="round" transform="rotate(-90 120 120)" />
+        <g id="pp-dots" fill="#D4FF33" stroke="#3D1319" stroke-width="1.6">
+          <circle class="pp-dot pp-dot-1" cx="120" cy="30" r="5" opacity="0" />
+          <circle class="pp-dot pp-dot-2" cx="74" cy="164" r="4.5" opacity="0" />
+          <circle class="pp-dot pp-dot-3" cx="126" cy="164" r="4.5" opacity="0" />
+          <circle class="pp-dot pp-dot-4" cx="136" cy="76" r="4.5" opacity="0" />
+          <circle class="pp-dot pp-dot-5" cx="180" cy="164" r="5" opacity="0" />
         </g>
       </svg>
       <div class="pp-wordmark" id="pp-wordmark">
@@ -1740,8 +1750,9 @@ document.getElementById('btnSoundToggle').addEventListener('click', () => {
   const wordmark = overlay.querySelector("#pp-wordmark");
   const wordmarkSub = overlay.querySelector(".pp-wordmark-sub");
   const windowHole = overlay.querySelector("#pp-window-hole");
-  const inkFlood = overlay.querySelector("#pp-ink-flood");
-  const filledRx = overlay.querySelector("#pp-filled-rx");
+  const voltRim = overlay.querySelector("#pp-volt-rim");
+  const bgImage = overlay.querySelector("#pp-bg-image");
+  const bgVignette = overlay.querySelector("#pp-bg-vignette");
   const apertureSvg = overlay.querySelector(".pp-aperture-svg");
 
   /* Align Gemini pill onto existing nav pill; hide nav pill so only one shows */
@@ -1792,11 +1803,16 @@ document.getElementById('btnSoundToggle').addEventListener('click', () => {
   window.__parasLoaderTl = tl;
 
   tl.to(".pp-dot", { opacity: 1, duration: 0.16, stagger: 0.14, ease: "power2.out" }, 0.50);
-  tl.to(".pp-stroke-ring", { drawSVG: "0% 100%", duration: 0.50, ease: "power2.inOut" }, 1.25);
+  /* 1.25-1.75: ring + exact RX lines draw, thick strokes */
+  tl.to(".pp-stroke-ring", { drawSVG: "0% 100%", duration: 0.50, ease: "power2.inOut" }, 1.25)
+    .to(".pp-stroke-r", { drawSVG: "0% 100%", duration: 0.42, ease: "power2.inOut" }, 1.30)
+    .to(".pp-stroke-rleg", { drawSVG: "0% 100%", duration: 0.24, ease: "power2.out" }, 1.52)
+    .to(".pp-stroke-x1", { drawSVG: "0% 100%", duration: 0.34, ease: "power2.inOut" }, 1.38)
+    .to(".pp-stroke-x2", { drawSVG: "0% 100%", duration: 0.34, ease: "power2.inOut" }, 1.48);
+  /* 1.75-2.25: complete — lines thicken slightly, volt rim glows in */
   tl.to("#pp-dots", { opacity: 0, duration: 0.15, ease: "power1.out" }, 1.75)
-    .to(inkFlood, { attr: { r: 165 }, duration: 0.48, ease: "power3.inOut" }, 1.75)
-    .fromTo(filledRx, { opacity: 0, scale: 0.72, svgOrigin: "120 120" },
-      { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.8)" }, 1.86);
+    .to("#pp-rx-lines", { attr: { "stroke-width": 15.5 }, duration: 0.42, ease: "power3.out" }, 1.75)
+    .to(voltRim, { opacity: 0.9, duration: 0.45, ease: "power2.out" }, 1.80);
   tl.to(wordmark, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 2.50);
   /* 3.25s: flies to corner at FULL OPACITY, never fades */
   tl.add(() => {
@@ -1817,10 +1833,11 @@ document.getElementById('btnSoundToggle').addEventListener('click', () => {
     const r = (navPill || pill).getBoundingClientRect();
     bloom.style.left = (r.left + r.width * 0.5) + "px";
     bloom.style.top = (r.top + r.height * 0.5) + "px";
-    gsap.fromTo(bloom, { scale: 0, opacity: 0.95 },
-      { scale: Math.max(window.innerWidth, window.innerHeight) / 70,
+    gsap.fromTo(bloom, { scale: 0, opacity: 0.95, rotation: -8 },
+      { scale: Math.max(window.innerWidth, window.innerHeight) / 66, rotation: 10,
         duration: 0.60, ease: "power3.out" });
     gsap.to(bloom, { opacity: 0, duration: 0.32, delay: 0.24, ease: "power2.out" });
+    gsap.to([bgImage, bgVignette], { opacity: 0, duration: 0.50, delay: 0.05, ease: "power2.inOut" });
   }, 3.70);
   /* 3.75-4.25s: hero spreads from behind settled corner logo */
   tl.to(windowHole, { attr: { r: Math.hypot(window.innerWidth, window.innerHeight) * 1.15 },
