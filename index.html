@@ -325,30 +325,37 @@
       #btnSparkleHighlight, #btnSoundToggle { width: 32px; height: 32px; }
       #btnConnectModal { padding-left: 12px; padding-right: 12px; }
     }
-</style><!-- Refresh Intro: six entrances, own code, pattern only -->
+</style><!-- Refresh Intro PNX: reference palette/layout, own code -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style id="refresh-intro-css">
 #refresh-intro{display:none}
-html.ri-js #refresh-intro{display:block;position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:all;font-family:Georgia,serif}
+html.ri-js #refresh-intro{display:block;position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:all;font-family:Archivo,Inter,Helvetica,Arial,sans-serif}
 html.ri-lock,html.ri-lock body{overflow:hidden!important;touch-action:none}
-.ri-cover{position:absolute;inset:0;background:#F4F1EA url("loader-bg.jpg") center/cover no-repeat}
-.ri-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(244,241,234,.25),rgba(244,241,234,.88) 78%)}
-.ri-brand{z-index:3;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;box-sizing:border-box}
-.ri-logo{width:132px;height:132px;filter:drop-shadow(0 4px 14px rgba(61,19,25,.18))}
-.ri-name{font-size:clamp(21px,6.1vw,54px);font-weight:700;letter-spacing:.08em;color:#3D1319;line-height:1.05;white-space:nowrap}
-.ri-name .x{color:#B08D4C}.ri-sub{font-family:system-ui,sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;color:#3D1319;border-bottom:3px solid #D4FF33;padding-bottom:4px}
-.ri-plate{z-index:2;position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:clamp(30px,9vw,64px);font-weight:700;letter-spacing:.06em;white-space:nowrap;mix-blend-mode:multiply}
-.ri-dots,.ri-pixels{position:absolute;inset:0;display:grid;pointer-events:none}
-.ri-dots i{background:#3D1319;border-radius:50%;transform:scale(1.35)}
-.ri-pixels i{background:#8E1E4F}
-.ri-counter{position:absolute;left:24px;bottom:8vh;font-size:clamp(72px,22vw,180px);font-weight:700;color:#3D1319;line-height:1}
-.ri-bar{position:absolute;left:24px;right:24px;bottom:5vh;height:8px;background:rgba(61,19,25,.15)}
-.ri-bar i{display:block;height:100%;width:0;background:#D4FF33;box-shadow:0 0 0 1px #3D1319}
-.ri-shutters{position:absolute;inset:0;display:flex}.ri-shutters i{flex:1;transform-origin:top}
-.ri-letters{display:flex;overflow:hidden}.ri-letters span{display:inline-block}
-.ri-slot{display:flex;gap:.04em}.ri-reel{height:1.1em;overflow:hidden}.ri-reel div{display:flex;flex-direction:column}
-.ri-ring{position:absolute;left:50%;top:46%;width:min(78vw,420px);aspect-ratio:1;transform:translate(-50%,-50%)}
-.ri-split{position:absolute;left:0;right:0;height:50.5%;background:#F4F1EA url("loader-bg.jpg") center/cover}
-.ri-split.top{top:0}.ri-split.bot{bottom:0;background-position:center bottom}
+.ri-cover{position:absolute;inset:0}
+.ri-label{position:absolute;top:18px;left:18px;z-index:6;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ri-count{position:absolute;right:20px;bottom:16px;z-index:6;font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ri-brand{z-index:5;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.5vw,28px);padding:20px;box-sizing:border-box}
+.ri-side{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;white-space:nowrap}
+.ri-pnx{font-size:clamp(38px,11vw,150px);text-align:right}
+.ri-jew{font-size:clamp(17px,4.6vw,64px);letter-spacing:.02em;text-align:left}
+.ri-logo{width:clamp(76px,20vw,190px);height:clamp(76px,20vw,190px);object-fit:cover;border-radius:50%;flex-shrink:0;box-shadow:0 10px 34px rgba(22,22,29,.28)}
+.ri-plate{z-index:4;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.5vw,28px);padding:20px;box-sizing:border-box;mix-blend-mode:multiply}
+.ri-dots,.ri-pixels{position:absolute;inset:0;display:grid;pointer-events:none;z-index:3}
+.ri-dots i{background:#FF48B0;border-radius:50%;transform:scale(1.45)}
+.ri-pixels i{background:#16161D}
+.ri-giant{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:4;font-size:clamp(110px,34vw,300px);font-weight:900;letter-spacing:-.05em;color:#F2EDE2;line-height:1}
+.ri-bar{position:absolute;left:8vw;right:8vw;top:calc(54% + clamp(70px,20vw,170px));height:6px;background:rgba(242,237,226,.35);z-index:4}
+.ri-bar i{display:block;height:100%;width:0;background:#FF48B0}
+.ri-caption{position:absolute;left:0;right:0;top:calc(54% + clamp(86px,23vw,190px));text-align:center;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;color:#F2EDE2;z-index:4}
+.ri-blocks{position:absolute;left:50%;top:calc(50% + 92px);transform:translateX(-50%);display:flex;gap:5px;z-index:5}
+.ri-blocks i{width:18px;height:10px;background:#00A95C;opacity:.18}
+.ri-shutters{position:absolute;inset:0;display:flex;z-index:1}.ri-shutters i{flex:1}
+.ri-reel{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.ri-reel div{display:flex;flex-direction:column;line-height:1}
+.ri-ring{position:absolute;left:50%;top:50%;width:min(88vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:4}
+.ri-split{position:absolute;left:0;right:0;height:50.5%;background:#FFE800;z-index:1}
+.ri-split.top{top:0}.ri-split.bot{bottom:0}
+.ri-inkrim{position:absolute;inset:0;background:#FF48B0;z-index:2;filter:blur(6px);opacity:0}
 </style>
 <script>document.documentElement.classList.add('ri-js','ri-lock')</script>
 </head>
@@ -366,79 +373,106 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let done=false;function cleanup(){if(done)return;done=true;document.documentElement.classList.remove('ri-lock','ri-js');if(nav)nav.style.visibility='';if(window.gsap&&hero.length)gsap.set(hero,{opacity:1,y:0,clearProps:'transform'});root.remove()}
 window.__refreshIntroCleanup=cleanup;setTimeout(cleanup,5200);
 if(nav)nav.style.visibility='hidden';
-const logo=`<svg class="ri-logo" viewBox="0 0 240 240"><g fill="none" stroke="#8E1E4F" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M74 164V76h28a22 22 0 0 1 0 44H74"/><path d="M98 120l28 44"/><path d="M136 76l44 88"/><path d="M180 76l-44 88"/></g><circle cx="120" cy="120" r="90" fill="none" stroke="#B08D4C" stroke-width="11"/></svg>`;
-const brand=`<div class="ri-brand">${logo}<div class="ri-name">PARAS NX <span class="x">×</span> HI GOLD</div><div class="ri-sub">1 GRAM GOLD • BEGUM BAZAR</div></div>`;
-const cover=`<div class="ri-cover"></div><div class="ri-veil"></div>`;
-if(reduced||!window.gsap){root.innerHTML=cover+brand;setTimeout(()=>{root.style.transition='opacity .45s';root.style.opacity=0;setTimeout(cleanup,480)},650);return}
+const C={paper:'#F2EDE2',ink:'#16161D',pink:'#FF48B0',blue:'#0078BF',yellow:'#FFE800',green:'#00A95C'};
+const logo=`<img class="ri-logo" src="paras-logo.png" alt="">`;
+const lockup=(color,cls='')=>`<div class="ri-brand ${cls}" style="color:${color}"><div class="ri-side ri-pnx">PNX</div>${logo}<div class="ri-side ri-jew">JEWELLERY</div></div>`;
+const chrome=(color)=>`<div class="ri-label" style="color:${color}">PARAS NX — JEWELLERY</div><div class="ri-count" style="color:${color}">0</div>`;
+if(reduced||!window.gsap){root.innerHTML=`<div class="ri-cover" style="background:${C.paper}"></div>`+lockup(C.ink)+chrome(C.ink);setTimeout(()=>{root.style.transition='opacity .4s';root.style.opacity=0;setTimeout(cleanup,440)},600);return}
 if(hero.length)gsap.set(hero,{opacity:0,y:20});
 const tl=gsap.timeline({onComplete:cleanup});window.__refreshIntroTl=tl;
-const land=(t)=>{tl.to('.ri-name,.ri-sub',{opacity:0,y:-14,duration:.35,ease:'power2.out'},t);
- tl.add(()=>{const L=root.querySelector('.ri-logo'),T=document.getElementById('navRxMark');if(!L||!T){if(nav)nav.style.visibility='visible';return}
+const counter=(dur,at=0.1)=>{const el=root.querySelector('.ri-count'),o={n:0};
+ tl.to(o,{n:100,duration:dur,ease:'power1.inOut',onUpdate:()=>{if(el)el.textContent=Math.round(o.n)}},at)};
+const land=(t)=>{tl.to('.ri-side,.ri-label,.ri-count,.ri-blocks,.ri-caption',{opacity:0,duration:.3,ease:'power2.out'},t);
+ tl.add(()=>{const L=root.querySelector('.ri-brand .ri-logo')||root.querySelector('.ri-logo'),T=document.getElementById('navRxMark');
+  if(!L||!T){if(nav)nav.style.visibility='visible';return}
   const a=L.getBoundingClientRect(),b=T.getBoundingClientRect();
   const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),sc=b.width/a.width;
   window.__riLandTarget={x:b.left+b.width/2,y:b.top+b.height/2,w:b.width};
-  gsap.to(L,{x:'+='+dx,y:'+='+dy,scale:sc,duration:.65,ease:'power3.inOut',onComplete:()=>{const r=L.getBoundingClientRect();window.__riLanded={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};if(nav)nav.style.visibility='visible';gsap.to(L,{opacity:0,duration:.18})}})},t+.1);
- tl.to({},{duration:1.0},t)};
-const reveal=(t=.55)=>{tl.to(hero,{opacity:1,y:0,duration:.5,stagger:.06,ease:'power3.out'},t)};
+  gsap.to(L,{x:'+='+dx,y:'+='+dy,scale:sc,duration:.6,ease:'power3.inOut',onComplete:()=>{
+   const r=L.getBoundingClientRect();window.__riLanded={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};
+   if(nav)nav.style.visibility='visible';gsap.to(L,{opacity:0,duration:.18})}})},t+.05);
+ tl.to({},{duration:.95},t)};
+const reveal=(t)=>tl.to(hero,{opacity:1,y:0,duration:.5,stagger:.06,ease:'power3.out'},t);
 if(variant==='halftone'){
- root.innerHTML=cover+`<div class="ri-plate" style="color:#8E1E4F">PARAS NX</div><div class="ri-plate" style="color:#B08D4C">PARAS NX</div>`+brand+`<div class="ri-dots"></div>`;
+ const plate=(color,cls)=>`<div class="ri-plate ${cls}" style="color:${color}"><div class="ri-side ri-pnx">PNX</div><div style="width:clamp(76px,20vw,190px)"></div><div class="ri-side ri-jew">JEWELLERY</div></div>`;
+ root.innerHTML=`<div class="ri-cover" style="background:${C.pink}"></div>`
+  +plate(C.blue,'ri-pl-b')+plate(C.yellow,'ri-pl-y')+plate('#006D00','ri-pl-g')
+  +lockup(C.ink)+`<div class="ri-dots"></div>`+chrome(C.ink);
  const dots=root.querySelector('.ri-dots');dots.style.gridTemplateColumns='repeat(18,1fr)';
  for(let i=0;i<18*30;i++)dots.appendChild(document.createElement('i'));
- gsap.set('.ri-brand',{opacity:0});root.querySelector('.ri-name').style.color='#F4F1EA';root.querySelector('.ri-sub').style.color='#F4F1EA';
- tl.fromTo('.ri-plate:first-of-type',{x:-70,y:-14},{x:0,y:0,duration:.7,ease:'power3.out'},.15)
-   .fromTo('.ri-plate:last-of-type',{x:70,y:14},{x:0,y:0,duration:.7,ease:'power3.out'},.15)
-   .to('.ri-plate',{scale:1.04,duration:.12,yoyo:true,repeat:1},.9)
-   .to('.ri-plate',{opacity:0,duration:.25},1.25).to('.ri-brand',{opacity:1,duration:.4},1.3)
-   .to('.ri-dots i',{scale:0,duration:.7,stagger:{amount:.7,grid:[30,18],from:'center'},ease:'power2.in'},2.0)
-   .to([ '.ri-cover','.ri-veil'],{opacity:0,duration:.6},2.1);reveal(2.35);land(2.45);
+ gsap.set('.ri-brand',{opacity:0});counter(1.15,.1);
+ tl.fromTo('.ri-pl-b',{x:-26,y:-16},{x:-7,y:-5,duration:.55,ease:'power3.out'},.1)
+   .fromTo('.ri-pl-y',{x:26,y:16},{x:7,y:5,duration:.55,ease:'power3.out'},.1)
+   .fromTo('.ri-pl-g',{x:-60,y:10},{x:0,y:0,duration:.55,ease:'power3.out'},.1)
+   .to('.ri-plate',{x:0,y:0,scale:1.03,duration:.1,yoyo:true,repeat:1},.72)
+   .to('.ri-plate',{opacity:0,duration:.2},.95).to('.ri-brand',{opacity:1,duration:.3},.95)
+   .to('.ri-dots i',{scale:0,duration:.55,stagger:{amount:.5,grid:[30,18],from:'center'},ease:'power2.in'},1.3)
+   .to('.ri-cover',{opacity:0,duration:.5},1.35);reveal(1.55);land(1.6);
 }else if(variant==='ink'){
- root.innerHTML=`<div class="ri-cover" id="ri-ink-cover"></div><div class="ri-veil"></div>`+brand+`<div class="ri-counter">0</div><div class="ri-bar"><i></i></div>`;
- const c=root.querySelector('.ri-counter'),o={n:0};
- tl.to(o,{n:100,duration:1.7,ease:'power2.inOut',onUpdate:()=>c.textContent=Math.round(o.n)},.2)
-   .to('.ri-bar i',{width:'100%',duration:1.7,ease:'power2.inOut'},.2)
-   .to(['.ri-counter','.ri-bar'],{opacity:0,duration:.3},2.0)
-   .fromTo('#ri-ink-cover',{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'},{clipPath:'polygon(0 0,100% 0,100% 0,72% 6%,48% 0,24% 7%,0 0)',duration:.85,ease:'power3.inOut'},2.05)
-   .to('.ri-veil',{opacity:0,duration:.6},2.15);reveal(2.45);land(2.5);
+ root.innerHTML=`<div class="ri-inkrim"></div><div class="ri-cover" id="ri-ink-cover" style="background:${C.blue}"></div>`
+  +lockup(C.paper)+`<div class="ri-giant">000</div><div class="ri-bar"><i></i></div><div class="ri-caption">LOADING — PARAS NX JEWELLERY</div>`+chrome(C.paper);
+ gsap.set('.ri-brand',{y:'-26vh',scale:.82});counter(1.55,.1);
+ const g=root.querySelector('.ri-giant'),o={n:0};
+ tl.to(o,{n:100,duration:1.55,ease:'power1.inOut',onUpdate:()=>g.textContent=String(Math.round(o.n)).padStart(3,'0')},.1)
+   .to('.ri-bar i',{width:'100%',duration:1.55,ease:'power1.inOut'},.1)
+   .to(['.ri-giant','.ri-bar','.ri-caption'],{opacity:0,duration:.25},1.75)
+   .to('.ri-brand',{y:0,scale:1,duration:.45,ease:'power3.out'},1.75)
+   .set('.ri-inkrim',{opacity:.85},1.95)
+   .fromTo(['#ri-ink-cover','.ri-inkrim'],{clipPath:'circle(120% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)',duration:.7,ease:'power3.inOut'},1.95);
+ reveal(2.25);land(2.3);
 }else if(variant==='shutters'){
- const cols=['#3D1319','#8E1E4F','#B08D4C','#D4FF33','#8E1E4F','#3D1319','#B08D4C'];
- root.innerHTML=`<div class="ri-shutters">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`+brand;
- root.querySelector('.ri-name').innerHTML='PARAS NX × HI GOLD'.split('').map(ch=>`<span>${ch===' '?'&nbsp;':ch}</span>`).join('');
- root.querySelector('.ri-name').classList.add('ri-letters');
- root.querySelector('.ri-name').style.color='#F4F1EA';root.querySelector('.ri-sub').style.color='#F4F1EA';
- tl.from('.ri-letters span',{yPercent:115,duration:.65,stagger:.035,ease:'power3.out'},.35)
-   .from('.ri-logo',{scale:.7,opacity:0,duration:.6,ease:'back.out(1.6)'},.3)
-   .to('.ri-shutters i',{scaleY:0,duration:.75,stagger:{each:.07,from:'center'},ease:'power3.inOut'},1.9)
-   .to('.ri-name,.ri-sub',{color:'#3D1319',duration:.4},2.0);reveal(2.35);
- land(2.55);
+ const cols=[C.pink,C.blue,C.yellow,C.green,C.ink,C.pink,C.yellow,C.blue];
+ root.innerHTML=`<div class="ri-shutters">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`+lockup(C.paper)+chrome(C.paper);
+ counter(1.35,.1);
+ tl.from('.ri-side',{yPercent:120,opacity:0,duration:.6,stagger:.12,ease:'power3.out'},.25)
+   .from('.ri-logo',{scale:.6,opacity:0,duration:.55,ease:'back.out(1.6)'},.25)
+   .to('.ri-shutters i',{yPercent:100,duration:.65,stagger:{each:.06,from:'center'},ease:'power3.in'},1.55)
+   .to('.ri-brand',{color:C.ink,duration:.35},1.7);reveal(1.9);land(1.95);
 }else if(variant==='pixels'){
- root.innerHTML=cover+brand+`<div class="ri-bar"><i></i></div><div class="ri-pixels"></div>`;
- const name=root.querySelector('.ri-name'),final='PARAS NX × HI GOLD',glyphs='RX#%&@01✦';
+ root.innerHTML=`<div class="ri-cover" style="background:${C.ink}"></div>`+lockup(C.green)
+  +`<div class="ri-blocks">${'<i></i>'.repeat(10)}</div><div class="ri-pixels"></div>`+chrome(C.paper);
+ root.querySelectorAll('.ri-side').forEach(el=>el.style.textShadow=`3px 0 ${C.pink},-3px 0 ${C.blue}`);
  const px=root.querySelector('.ri-pixels');px.style.gridTemplateColumns='repeat(16,1fr)';
  for(let i=0;i<16*28;i++){const el=document.createElement('i');el.style.opacity=0;px.appendChild(el)}
- const o={p:0};tl.to(o,{p:1,duration:1.6,ease:'power2.inOut',onUpdate:()=>{const n=Math.floor(o.p*final.length);name.textContent=final.slice(0,n)+final.slice(n).split('').map(ch=>ch===' '?' ':glyphs[Math.floor(Math.random()*glyphs.length)]).join('')}},.25)
-  .to('.ri-bar i',{width:'100%',duration:1.6},.25).to('.ri-bar',{opacity:0,duration:.25},1.95)
-  .to('.ri-pixels i',{opacity:1,duration:.08,stagger:{amount:.45,from:'random'}},2.0)
-  .to(['.ri-cover','.ri-veil'],{opacity:0,duration:.35},2.35)
-  .to('.ri-pixels i',{opacity:0,duration:.35,stagger:{amount:.5,from:'random'}},2.45);reveal(2.5);
- land(2.7);
+ counter(1.2,.1);
+ const sides=[...root.querySelectorAll('.ri-side')],finals=sides.map(e=>e.textContent),glyphs='PNX#%&@01✦';
+ const o={p:0};
+ tl.to(o,{p:1,duration:1.2,ease:'power1.inOut',onUpdate:()=>{sides.forEach((el,k)=>{const f=finals[k],n=Math.floor(o.p*f.length);
+   el.textContent=f.slice(0,n)+f.slice(n).split('').map(()=>glyphs[Math.floor(Math.random()*glyphs.length)]).join('')})}},.1)
+  .to('.ri-blocks i',{opacity:1,duration:.1,stagger:.11},.1)
+  .to('.ri-blocks',{opacity:0,duration:.2},1.4)
+  .to('.ri-pixels i',{opacity:1,duration:.06,stagger:{amount:.35,from:'random'}},1.45)
+  .to('.ri-cover',{opacity:0,duration:.3},1.7)
+  .to('.ri-pixels i',{opacity:0,duration:.3,stagger:{amount:.4,from:'random'}},1.78)
+  .to('.ri-brand',{color:C.ink,duration:.3},1.8);reveal(1.85);land(1.9);
 }else if(variant==='slot'){
- root.innerHTML=`<div class="ri-split top"></div><div class="ri-split bot"></div>`+brand;
- const name=root.querySelector('.ri-name');name.classList.add('ri-slot');
- name.innerHTML='PARASN X'.replace(' ','').split('').map(ch=>`<span class="ri-reel"><div>${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<span>${c}</span>`).join('')}<span>${ch}</span></div></span>`).join('')+'<span>&nbsp;×&nbsp;HI GOLD</span>';
- root.querySelectorAll('.ri-reel div').forEach((r,i)=>{tl.fromTo(r,{yPercent:0},{yPercent:-96.4,duration:1.15+i*.16,ease:'power3.out'},.3)});
- tl.from('.ri-logo',{scale:.7,opacity:0,duration:.6,ease:'back.out(1.6)'},.3)
-   .to('.ri-split.top',{yPercent:-100,duration:.8,ease:'power3.inOut'},2.15)
-   .to('.ri-split.bot',{yPercent:100,duration:.8,ease:'power3.inOut'},2.15);reveal(2.45);
- land(2.65);
+ root.innerHTML=`<div class="ri-split top"></div><div class="ri-split bot"></div>`+lockup(C.ink)+chrome(C.ink);
+ counter(1.6,.1);
+ root.querySelectorAll('.ri-side').forEach(el=>{
+  el.innerHTML=el.textContent.split('').map(ch=>`<span class="ri-reel"><div>${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<span>${c}</span>`).join('')}<span>${ch}</span></div></span>`).join('')});
+ root.querySelectorAll('.ri-reel div').forEach((r,i)=>{
+  tl.fromTo(r,{yPercent:0},{yPercent:-96.43,duration:.95+i*.09,ease:'power3.out'},.15)});
+ tl.from('.ri-logo',{scale:.6,opacity:0,duration:.55,ease:'back.out(1.6)'},.2)
+   .to('.ri-split.top',{yPercent:-100,duration:.65,ease:'power3.inOut'},1.85)
+   .to('.ri-split.bot',{yPercent:100,duration:.65,ease:'power3.inOut'},1.85);
+ reveal(2.1);land(2.15);
 }else{ /* ripple */
- root.innerHTML=cover+`<svg class="ri-ring" viewBox="0 0 200 200"><circle id="ri-ring-c" cx="100" cy="100" r="88" fill="none" stroke="#B08D4C" stroke-width="3"/><circle id="ri-ripple-c" cx="100" cy="100" r="88" fill="none" stroke="#D4FF33" stroke-width="2" opacity="0"/></svg>`+brand;
- const ring=root.querySelector('#ri-ring-c'),L=2*Math.PI*88;
+ root.innerHTML=`<div class="ri-cover" id="ri-rip-cover" style="background:${C.green}"></div>
+  <svg class="ri-ring" viewBox="0 0 200 200"><circle id="ri-ring-c" cx="100" cy="100" r="92" fill="none" stroke="${C.yellow}" stroke-width="2.5"/>
+  <circle id="ri-ripple-c" cx="100" cy="100" r="92" fill="none" stroke="${C.yellow}" stroke-width="7" opacity="0"/></svg>`
+  +lockup(C.ink)+chrome(C.ink);
+ gsap.set('.ri-brand',{scale:.72});counter(1.5,.1);
+ const ring=root.querySelector('#ri-ring-c'),L=2*Math.PI*92;
  gsap.set(ring,{strokeDasharray:L,strokeDashoffset:L});
- tl.to(ring,{strokeDashoffset:0,duration:1.0,ease:'power2.inOut'},.3)
-   .from('.ri-logo,.ri-name,.ri-sub',{opacity:0,y:18,duration:.6,stagger:.12,ease:'power3.out'},.55)
-   .to('#ri-ripple-c',{opacity:.9,scale:2.6,transformOrigin:'50% 50%',duration:.9,ease:'power2.out'},1.75)
-   .to(['.ri-cover','.ri-veil'],{opacity:0,duration:.75},1.85);reveal(2.05);
- tl.to('.ri-ring',{opacity:0,duration:.4},2.3);land(2.3);
+ tl.to(ring,{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},.15)
+   .from('.ri-side,.ri-logo',{opacity:0,y:16,duration:.5,stagger:.1,ease:'power3.out'},.4)
+   .to(['.ri-brand','.ri-ring'],{opacity:0,duration:.22},1.7)
+   .set('#ri-ripple-c',{opacity:1},1.72)
+   .to('#ri-ripple-c',{scale:3.4,transformOrigin:'50% 50%',duration:.6,ease:'power2.out'},1.72)
+   .fromTo('#ri-rip-cover',{clipPath:'circle(120% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)',duration:.6,ease:'power2.out'},1.72)
+   .to('.ri-brand',{opacity:1,scale:1,duration:.35,ease:'power3.out'},2.0)
+   .to('.ri-ring',{opacity:0,duration:.3},2.05);
+ reveal(2.1);land(2.15);
 }
 tl.to({},{duration:.05});
 })();
@@ -452,7 +486,7 @@ tl.to({},{duration:.05});
 
       
       <nav class="flex items-center justify-between pb-3 shrink-0 z-20">
-        <button id="btnLogoHome" class="bg-white text-black px-5 py-1.5 rounded-full flex items-center justify-center shadow-sm hover:scale-[1.02] transition"><span id="navRxMark" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#8E1E4F;color:#FFF7F8;border:1.5px solid #B08D4C;font-family:Georgia,serif;font-size:11px;font-weight:700;flex-shrink:0">RX</span><span class="font-brand text-lg sm:text-xl tracking-widest font-normal brand-name-target">PARAS NX × HI GOLD</span>
+        <button id="btnLogoHome" class="bg-white text-black px-5 py-1.5 rounded-full flex items-center justify-center shadow-sm hover:scale-[1.02] transition"><img id="navRxMark" src="paras-logo.png" alt="" style="width:26px;height:26px;border-radius:999px;object-fit:cover;flex-shrink:0"><span class="font-brand text-lg sm:text-xl tracking-widest font-normal brand-name-target">PARAS NX × HI GOLD</span>
         </button>
 
         <div class="flex items-center gap-2">
