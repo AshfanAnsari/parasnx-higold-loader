@@ -364,12 +364,11 @@ input::placeholder{color:rgba(255,255,255,.72) !important;opacity:1}
 #kineticFinestText,#kineticMakeYoursText{text-shadow:0 2px 18px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.95)}
 </style>
 <style id="particle-opening">
-#pnxVoid{position:fixed;inset:0;z-index:300;background:radial-gradient(90% 70% at 50% 42%,#0e4a33,#06231a 55%,#02150e);pointer-events:none}
+#pnxVoid{position:fixed;inset:0;z-index:300;background:radial-gradient(95% 72% at 50% 42%,#a9c79b 0%,#91B47F 52%,#7ea36d 100%);pointer-events:none;will-change:opacity}
 #pnxVoid canvas{position:absolute;inset:0;width:100%;height:100%}
-#pnxMark{position:fixed;left:50%;top:42%;width:min(72vw,340px);transform:translate(-50%,-50%);opacity:0;z-index:301;pointer-events:none;will-change:transform,opacity}
+#pnxMark{position:fixed;left:50%;top:42%;width:min(72vw,340px);transform:translate(-50%,-50%);opacity:0;z-index:301;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 6px 18px rgba(38,66,32,.35))}
 body.pnx-opening{overflow:hidden}
-body.pnx-opening main{clip-path:circle(0% at 50% 42%)}
-</style></head>
+</style><link rel="preload" as="image" href="pnx-gold.png"></head>
 <body class="min-h-screen flex flex-col justify-between studio-backdrop"><div id="pnxVoid" aria-hidden="true"><canvas id="pnxCanvas"></canvas></div><img id="pnxMark" src="pnx-gold.png" alt="" aria-hidden="true">
   
 
@@ -1631,57 +1630,98 @@ document.getElementById('btnSoundToggle').addEventListener('click', () => {
     })();
   </script>
 <script>(function(){
-var cv=document.getElementById('pnxCanvas'),ctx=cv.getContext('2d'),mark=document.getElementById('pnxMark'),
+var cv=document.getElementById('pnxCanvas'),ctx=cv.getContext('2d',{alpha:true}),mark=document.getElementById('pnxMark'),
 voidEl=document.getElementById('pnxVoid'),slot=document.getElementById('pnxSlot'),main=document.querySelector('main');
-var W,H,parts=[],targets=[],DPR=devicePixelRatio||1;
-var clamp=function(v){return Math.max(0,Math.min(1,v))},ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-function resize(){W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR}resize();addEventListener('resize',resize);
-function finish(){if(slot)slot.style.opacity=1;if(main)main.style.clipPath='';document.body.classList.remove('pnx-opening');voidEl.remove();mark.remove();window.__pnxDone=true}
+var W,H,parts=[],DPR=Math.min(devicePixelRatio||1,1.5),geo=null,frames=[],lastNow=0;
+var clamp=function(v){return v<0?0:v>1?1:v};
+// smootherstep (quintic): zero velocity+acceleration at both ends = no visible kick
+var smooth=function(t){t=clamp(t);return t*t*t*(t*(t*6-15)+10)};
+var lerp=function(a,b,k){return a+(b-a)*k};
+// seeded RNG: same particle field every load, no random clumps
+var seed=1234567,rnd=function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+// pre-rendered glow sprites: drawImage beats 2400 arc+fill paths per frame
+function sprite(c1,c2){var c=document.createElement('canvas');c.width=c.height=32;var g=c.getContext('2d');
+ var gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,c1);gr.addColorStop(.45,c2);gr.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=gr;g.fillRect(0,0,32,32);return c}
+var SPR=[sprite('rgba(255,233,168,1)','rgba(201,150,46,.85)'),   // cream-gold highlight
+         sprite('rgba(232,183,76,1)','rgba(160,106,20,.9)'),     // gold
+         sprite('rgba(176,116,28,1)','rgba(110,68,10,.95)')];    // deep bronze (reads on sage)
+function measure(){ // cache geometry ONCE (no getBoundingClientRect per frame = no layout thrash)
+ var mw=Math.min(innerWidth*.72,340),b=slot?slot.getBoundingClientRect():null;
+ geo={mw:mw,sx:innerWidth/2,sy:innerHeight*.42,
+      ex:b?b.left+b.width/2:innerWidth/2,ey:b?b.top+b.height/2:innerHeight*.42,ew:b?b.width:58};
+ if(b)window.__pnxTarget={left:b.left,top:b.top,width:b.width,height:b.height};
+}
+function resize(){W=cv.width=Math.round(innerWidth*DPR);H=cv.height=Math.round(innerHeight*DPR);measure()}
+function finish(){if(slot)slot.style.opacity=1;if(main){main.style.transform='';main.style.opacity=''}
+ document.body.classList.remove('pnx-opening');voidEl.remove();mark.remove();window.__pnxDone=true;window.__pnxFrames=frames}
 var q=new URLSearchParams(location.search),freeze=q.get('t');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!freeze){finish();return}
-document.body.classList.add('pnx-opening');scrollTo(0,0);
-var img=new Image();img.src='pnx-gold.png';
+document.body.classList.add('pnx-opening');scrollTo(0,0);resize();addEventListener('resize',resize);
+var img=new Image();img.src='pnx-gold.png';if(img.decode)img.decode().catch(function(){});
 img.onload=function(){
- var sc=document.createElement('canvas');sc.width=180;sc.height=168;var g=sc.getContext('2d');g.drawImage(img,0,0,180,168);
- var d=g.getImageData(0,0,180,168).data;
- for(var y=0;y<168;y+=2)for(var x=0;x<180;x+=2){var i=(y*180+x)*4;if(d[i+3]>120)targets.push([x/180,y/168])}
- var N=2800;
- for(var i=0;i<N;i++){var yy=1-(i/(N-1))*2,r=Math.sqrt(1-yy*yy),th=i*2.399963;
-  parts.push({sx:Math.cos(th)*r,sy:yy,sz:Math.sin(th)*r,t:targets[i%targets.length],d:Math.random()*.35,sage:Math.random()<.18,sz2:1+Math.random()*1.8})}
- var t0=performance.now();
- (function frame(now){var t=freeze?+freeze:(now-t0)/1000;draw(t);if(!freeze&&t<3.6)requestAnimationFrame(frame)})(t0);
+ var sc=document.createElement('canvas');sc.width=200;sc.height=187;var g=sc.getContext('2d');g.drawImage(img,0,0,200,187);
+ var d=g.getImageData(0,0,200,187).data,targets=[];
+ for(var y=0;y<187;y+=2)for(var x=0;x<200;x+=2){var i=(y*200+x)*4;if(d[i+3]>120)targets.push([x/200,y/187])}
+ // sort targets by angle so neighbouring particles land near each other (less crossing = smoother flow)
+ targets.sort(function(a,b){return Math.atan2(a[1]-.5,a[0]-.5)-Math.atan2(b[1]-.5,b[0]-.5)});
+ var N=Math.min(innerWidth<500?1500:2200,targets.length*2); // mobile-tuned count
+ for(var i=0;i<N;i++){var yy=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-yy*yy)),th=i*2.399963;
+  var tg=targets[Math.floor(i/N*targets.length)%targets.length];
+  parts.push({sx:Math.cos(th)*r,sy:yy,sz:Math.sin(th)*r,tx:tg[0],ty:tg[1],
+   d:rnd()*.45,tw:rnd()*6.283,sp:.14+rnd()*.3,size:2.2+rnd()*3.4})}
+ var t0=performance.now();lastNow=t0;var clock=0;
+ (function frame(now){var dt=now-lastNow;lastNow=now;
+  if(!freeze&&dt>0&&dt<250)frames.push(dt);
+  clock+=Math.min(dt,50)/1000; // delta-time, clamped: tab hiccup never jumps the timeline
+  var t=freeze?+freeze:clock;draw(t);
+  if(!freeze&&t<3.7)requestAnimationFrame(frame)})(t0);
 };
-img.onerror=finish;setTimeout(function(){if(!window.__pnxDone&&!freeze)finish()},6000);
+img.onerror=finish;setTimeout(function(){if(!window.__pnxDone&&!freeze)finish()},6500);
 function draw(t){
- ctx.clearRect(0,0,W,H);var cx=W/2,cy=H*.42,R=Math.min(W,H)*.34,rot=t*1.4;
- var logoW=Math.min(innerWidth*.72,340)*DPR,logoH=logoW*580/620;
- for(var j=0;j<parts.length;j++){var p=parts[j];
-  var a=rot+p.d,x3=p.sx*Math.cos(a)-p.sz*Math.sin(a),z3=p.sx*Math.sin(a)+p.sz*Math.cos(a);
-  var s2=1/(1+z3*.25),sx=cx+x3*R*s2,sy=cy+p.sy*R*.92*s2;
-  var tx=cx+(p.t[0]-.5)*logoW,ty=cy+(p.t[1]-.5)*logoH;
-  var k=ease(clamp((t-.85-p.d)/.85)),ang=(1-k)*2.2,dx=sx-cx,dy=sy-cy;
-  var px=cx+dx*Math.cos(ang)-dy*Math.sin(ang),py=cy+dx*Math.sin(ang)+dy*Math.cos(ang);
-  ctx.globalAlpha=(1-clamp((t-1.95)/.4))*(.35+.65*s2);
-  ctx.fillStyle=p.sage?'#91B47F':(k>.5?'#f3d27a':'#d8a93f');
-  ctx.beginPath();ctx.arc(px+(tx-px)*k,py+(ty-py)*k,p.sz2*DPR*(.7+.5*s2),0,7);ctx.fill();
+ ctx.clearRect(0,0,W,H);
+ var cx=W/2,cy=H*.42,R=Math.min(W,H)*.335;
+ // rotation speed eases down as condense begins (integrated, continuous)
+ var rot=2.6*smooth(t/2.3)+t*.12;
+ var logoW=geo.mw*DPR,logoH=logoW*580/620;
+ var fade=1-smooth((t-2.05)/.5);
+ if(fade>0.01)for(var j=0;j<parts.length;j++){var p=parts[j];
+  var a=rot+p.d*.6,ca=Math.cos(a),sa=Math.sin(a);
+  var x3=p.sx*ca-p.sz*sa,z3=p.sx*sa+p.sz*ca;
+  var persp=1/(1+z3*.28);                       // depth: front bigger/brighter
+  var sx=cx+x3*R*persp,sy=cy+p.sy*R*.94*persp;
+  var tx=cx+(p.tx-.5)*logoW,ty=cy+(p.ty-.5)*logoH;
+  var k=smooth((t-.75-p.d)/1.25);               // long gentle condense
+  // spiral: rotate the sphere point around centre, unwinding as k->1
+  var ang=(1-k)*(1-k)*1.9,dx=sx-cx,dy=sy-cy,co=Math.cos(ang),si=Math.sin(ang);
+  var px=cx+dx*co-dy*si,py=cy+dx*si+dy*co;
+  var x=lerp(px,tx,k),y=lerp(py,ty,k);
+  var tw=.82+.18*Math.sin(t*2.2+p.tw);          // soft twinkle, no flicker
+  var alpha=fade*(.3+.7*persp)*tw*smooth(t/.35);
+  var sz=p.size*DPR*persp*(1-.25*k);
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(SPR[p.sp<.22?0:(p.sp<.72?1:2)],x-sz,y-sz,sz*2,sz*2);
  }
  ctx.globalAlpha=1;
- mark.style.opacity=clamp((t-1.95)/.4);
- // FLIP to actual designed-site corner slot rect (measured live)
- var f=ease(clamp((t-2.35)/.6)),mw=Math.min(innerWidth*.72,340);
- var startX=innerWidth/2,startY=innerHeight*.42,endX=startX,endY=startY,endW=58;
- if(slot){var b=slot.getBoundingClientRect();endX=b.left+b.width/2;endY=b.top+b.height/2;endW=b.width;
-  window.__pnxTarget={left:b.left,top:b.top,width:b.width,height:b.height}}
- var x=startX+(endX-startX)*f,y=startY+(endY-startY)*f,s3=1-(1-endW/mw)*f;
- mark.style.transform='translate('+(x-startX)+'px,'+(y-startY)+'px) translate(-50%,-50%) scale('+s3+')';
- // site hero reveals/spreads during travel
- var spread=clamp((t-2.35)/.6);
- if(main)main.style.clipPath='circle('+(spread*150)+'% at 50% 42%)';
- voidEl.style.opacity=1-clamp((t-2.5)/.45);
- if(t>=2.95){var r=mark.getBoundingClientRect();
-  window.__pnxLanded={left:r.left,top:r.top,width:r.width,height:r.height};
+ // Muzi-style: GSAP timeline, expo/power easings, transform+opacity only, FLIP to cached slot rect
+ if(window.gsap&&!window.__pnxGsap&&t>=2.0&&!freeze){window.__pnxGsap=true;
+  gsap.set(mark,{xPercent:-50,yPercent:-50,x:0,y:0,scale:1,opacity:0});
+  var tl=gsap.timeline();
+  tl.to(mark,{opacity:1,duration:.5,ease:'power2.out'},0)
+    .to(mark,{x:geo.ex-geo.sx,y:geo.ey-geo.sy,scale:geo.ew/geo.mw,duration:.85,ease:'expo.out'},.5)
+    .to(voidEl,{opacity:0,duration:.8,ease:'power2.inOut'},.5);}
+ if(!window.gsap||freeze){ // fallback / freeze-frame QA path, same geometry
+  mark.style.opacity=smooth((t-2.0)/.5);
+  var f=smooth((t-2.5)/.75);
+  var x2=lerp(geo.sx,geo.ex,f),y2=lerp(geo.sy,geo.ey,f)-Math.sin(f*Math.PI)*16;
+  var s3=lerp(1,geo.ew/geo.mw,f);
+  mark.style.transform='translate('+(x2-geo.sx)+'px,'+(y2-geo.sy)+'px) translate(-50%,-50%) scale('+s3+')';
+  voidEl.style.opacity=1-smooth((t-2.5)/.75);}
+ /* main stays static: void fade alone reveals hero (transforming huge main = repaint jank) */
+ if(t>=3.42){if(!window.__pnxLanded){var r=mark.getBoundingClientRect();
+   window.__pnxLanded={left:r.left,top:r.top,width:r.width,height:r.height}}
   if(slot)slot.style.opacity=1;mark.style.opacity=0}
- if(t>=3.35&&!freeze)finish();
+ if(t>=3.68&&!freeze)finish();
  window.__t=t;
 }
 })();</script></body>
